@@ -1,0 +1,7 @@
+onboardAccessibility:false
+pauseOnLostFocus:false
+tutorialStep:none
+soundCategory_master:0.0
+bobView:false
+skipMultiplayerWarning:true
+renderDistance:4

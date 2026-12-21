@@ -1,0 +1,13 @@
+license="MIT"
+
+[[mods]]
+modId="biomeblockstest"
+version="1.0.0"
+displayName="BiomeBlocks in-game test"
+
+[[dependencies.biomeblockstest]]
+modId="biomeblocks"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="CLIENT"

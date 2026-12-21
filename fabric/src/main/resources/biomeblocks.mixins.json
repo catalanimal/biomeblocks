@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "dev.keyur.biomeblocks.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CuboidItemModelWrapperMixin",
+		"EntityRenderDispatcherMixin",
+		"ItemEntityRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

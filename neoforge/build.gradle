@@ -1,0 +1,83 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+	archivesName = 'BiomeBlocks-NeoForge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Automated in-game test (run with: gradlew runClientTest). Not included in the mod jar.
+sourceSets {
+	clientTest
+}
+
+neoForge {
+	version = project.neo_version
+
+	runs {
+		client {
+			client()
+		}
+		// Loads the finished jar from build/libs, the same file players install.
+		clientTest {
+			client()
+			sourceSet = sourceSets.clientTest
+			gameDirectory = file('run-test')
+			loadedMods = [mods.maybeCreate('biomeblockstest')]
+		}
+	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
+		biomeblockstest {
+			sourceSet(sourceSets.clientTest)
+		}
+	}
+}
+
+processResources {
+	def props = [version: project.version]
+	inputs.properties props
+
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand props
+	}
+}
+
+tasks.named('jar') {
+	from('LICENSE')
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.compilerArgs << '-Xlint:deprecation'
+}
+neoForge.addModdingDependenciesTo(sourceSets.clientTest)
+
+dependencies {
+	clientTestCompileOnly sourceSets.main.output
+}
+
+def prepareClientTest = tasks.register('prepareClientTest', Sync) {
+	from(tasks.named('jar')) { into 'mods' }
+	from('src/clientTest/options.txt')
+	into 'run-test'
+	preserve { include 'screenshots/**', 'logs/**', 'saves/**', 'config/**' }
+}
+
+tasks.matching { it.name == 'runClientTest' }.configureEach {
+	dependsOn prepareClientTest
+}
+
+// Asset download asks for Java 21 by default; use the project's Java 25 so only one Java is needed.
+tasks.named('downloadAssets') {
+	javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
+}

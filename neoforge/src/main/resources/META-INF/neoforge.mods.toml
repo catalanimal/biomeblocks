@@ -1,0 +1,27 @@
+license="MIT"
+
+[[mods]]
+modId="biomeblocks"
+version="${version}"
+displayName="BiomeBlocks"
+authors="Keyur"
+description='''
+Biome-colored blocks (grass, ferns, leaves, vines...) keep their biome color as items: in your hand and inventory they match the biome you're in, and dropped on the ground they match the biome they're lying in.
+'''
+
+[[mixins]]
+config="biomeblocks.mixins.json"
+
+[[dependencies.biomeblocks]]
+modId="neoforge"
+type="required"
+versionRange="[26.4.1.0-beta,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.biomeblocks]]
+modId="minecraft"
+type="required"
+versionRange="[26.4.1,26.5)"
+ordering="NONE"
+side="CLIENT"

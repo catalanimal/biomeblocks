@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "biomeblocks-test",
+	"version": "1.0.0",
+	"name": "BiomeBlocks screenshot test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"dev.keyur.biomeblocks.test.BiomeBlocksScreenshotTest"
+		]
+	},
+	"mixins": [
+		"biomeblocks-test.mixins.json"
+	]
+}

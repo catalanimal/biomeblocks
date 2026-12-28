@@ -2,6 +2,7 @@ package dev.keyur.biomeblocks;
 
 import java.util.List;
 
+import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -113,6 +114,9 @@ public final class BiomeBlocks implements ClientModInitializer {
 		int color = source.colorInWorld(state, level, pos);
 		if (color == -1) {
 			return original; // block isn't actually tinted on this layer; keep vanilla's item color
+		}
+		if (state.is(Blocks.LILY_PAD)) {
+			return original; // lily pad aren't affected by biomes
 		}
 		return ARGB.opaque(color);
 	}

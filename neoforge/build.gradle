@@ -7,7 +7,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-	archivesName = 'BiomeBlocks-NeoForge'
+	archivesName = 'biomeblocks-neoforge'
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -23,6 +23,8 @@ neoForge {
 	runs {
 		client {
 			client()
+			// Only the mod itself, so the automated test does not take over and close the game.
+			loadedMods = [mods.maybeCreate(mod_id)]
 		}
 		// Loads the finished jar from build/libs, the same file players install.
 		clientTest {

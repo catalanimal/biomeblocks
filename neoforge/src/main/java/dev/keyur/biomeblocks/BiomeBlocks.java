@@ -14,6 +14,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
@@ -114,6 +115,9 @@ public final class BiomeBlocks {
 		int color = source.colorInWorld(state, level, pos);
 		if (color == -1) {
 			return original; // block isn't actually tinted on this layer; keep vanilla's item color
+		}
+		if (state.is(Blocks.LILY_PAD)) {
+			return original; // lily pa aren't affected by biomes
 		}
 		return ARGB.opaque(color);
 	}

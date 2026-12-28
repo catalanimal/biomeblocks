@@ -1,0 +1,66 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+	archivesName = 'biomeblocks-neoforge'
+}
+
+// Minecraft 1.21.1 runs on Java 21, so build and test with it too.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+	version = project.neo_version
+
+	runs {
+		client {
+			client()
+		}
+	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+repositories {
+	// Only used to fetch other mods for testing.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+dependencies {
+	// For testing only: never included in the mod's jar. Switch it in gradle.properties.
+	if (project.test_with_biomes_o_plenty.toBoolean()) {
+		runtimeOnly "maven.modrinth:biomes-o-plenty:${project.biomes_o_plenty_version}"
+		runtimeOnly "maven.modrinth:terrablender:${project.terrablender_version}"
+		runtimeOnly "maven.modrinth:glitchcore:${project.glitchcore_version}"
+	}
+}
+
+processResources {	def props = [version: project.version]
+	inputs.properties props
+
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}

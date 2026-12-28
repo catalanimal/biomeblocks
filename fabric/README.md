@@ -21,11 +21,11 @@ In 26.4, each block's in-world color comes from a `BlockTintSource`, which you c
 You need **JDK 25** (for example, Eclipse Temurin 25).
 
 ```
-cd BiomeBlocks
+cd fabric
 ./gradlew build          # Windows: gradlew.bat build
 ```
 
-The mod jar will be at `build/libs/BiomeBlocks-1.0.0.jar`. Put it in your `.minecraft/mods` folder along with **Fabric Loader 0.20.1+** for 26.4.1. Fabric API is listed as a build dependency, but the mod doesn't need it at runtime.
+The mod jar will be at `build/libs/biomeblocks-fabric-1.0.1+26.4.1.jar`. Put it in your `.minecraft/mods` folder along with **Fabric Loader 0.20.1+** for 26.4.1. Fabric API is listed as a build dependency, but the mod doesn't need it at runtime.
 
 To test without touching your normal install, run `./gradlew runClient`.
 

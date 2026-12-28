@@ -1,0 +1,64 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+base {
+	archivesName = 'biomeblocks-fabric'
+}
+
+repositories {
+	// Only used to fetch other mods for testing.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+dependencies {
+	// For testing only: never included in the mod's jar. Switch it in gradle.properties.
+	if (project.test_with_sodium.toBoolean()) {
+		modLocalRuntime "maven.modrinth:sodium:${project.sodium_version}"
+		// Sodium needs parts of Fabric API. BiomeBlocks itself does not.
+		modLocalRuntime "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	}
+	if (project.test_with_biomes_o_plenty.toBoolean()) {
+		modLocalRuntime "maven.modrinth:biomes-o-plenty:${project.biomes_o_plenty_version}"
+		modLocalRuntime "maven.modrinth:terrablender:${project.terrablender_version}"
+		modLocalRuntime "maven.modrinth:glitchcore:${project.glitchcore_version}"
+		// Libraries packed inside those mods, which a coding project has to list itself.
+		localRuntime "com.electronwill.night-config:toml:3.6.7"
+		localRuntime "net.jodah:typetools:0.6.3"
+		modLocalRuntime "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	}
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	// Mojang's own names for Minecraft's classes and methods, the same names NeoForge uses.
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	// Minecraft 1.21.1 runs on Java 21, so build and test with it too.
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}

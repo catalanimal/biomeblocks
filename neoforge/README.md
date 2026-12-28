@@ -1,6 +1,6 @@
 # BiomeBlocks (NeoForge, Minecraft 26.4.1)
 
-The NeoForge version of BiomeBlocks. It behaves the same as Fabric 1.0.0: biome-colored blocks keep their biome color as items. It is client-side only.
+The NeoForge version of BiomeBlocks. It behaves the same as Fabric 1.0.1: biome-colored blocks keep their biome color as items. It is client-side only.
 
 Built and tested with NeoForge 26.4.1.4-beta. No other mods are needed.
 
@@ -10,7 +10,7 @@ You need JDK 25, with `JAVA_HOME` pointing at it.
 
     gradlew.bat build
 
-The jar will be at `build/libs/BiomeBlocks-NeoForge-1.0.0.jar`.
+The jar will be at `build/libs/biomeblocks-neoforge-1.0.1+26.4.1.jar`.
 
 ## Automated in-game test
 

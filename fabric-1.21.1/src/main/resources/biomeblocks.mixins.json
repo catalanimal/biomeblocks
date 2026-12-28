@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "dev.keyur.biomeblocks.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["ItemColorsMixin", "EntityRenderDispatcherMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

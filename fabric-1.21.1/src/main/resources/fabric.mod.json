@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "biomeblocks",
+	"version": "${version}",
+	"name": "BiomeBlocks",
+	"description": "Biome-colored blocks (grass, ferns, leaves, vines...) keep their biome color as items: in your hand and inventory they match the biome you're in, and dropped on the ground they match the biome they're lying in.",
+	"authors": ["Keyur"],
+	"license": "MIT",
+	"icon": "assets/biomeblocks/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.keyur.biomeblocks.BiomeBlocks"]
+	},
+	"mixins": ["biomeblocks.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "1.21.1",
+		"java": ">=21"
+	}
+}
